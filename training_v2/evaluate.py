@@ -9,6 +9,7 @@ import torch
 from miditok import REMI, TokSequence
 from symusic import Score
 from transformers import GPT2LMHeadModel
+from .tokenization import base_sequence, check_model_tokenizer, load_cache_tokenizer
 
 
 def repetition(ids,n):
@@ -58,8 +59,11 @@ def decode_metrics(ids,tokenizer,path):
     result=dict(repeated_ngrams={str(n):repetition(sequence,n) for n in (2,4,8)},
         token_range_valid=all(0<=i<len(tokenizer) for i in ids),midi_decode_success=False)
     try:
-        result['token_error_ratio']=float(tokenizer.tokens_errors([TokSequence(ids=sequence)])[0])
-        score=tokenizer([TokSequence(ids=sequence)])
+        expanded=base_sequence(tokenizer,sequence).ids
+        result['base_repeated_ngrams']={str(n):repetition(expanded,n) for n in (2,4,8)}
+        # Normalize grammar errors per base REMI event, independently of compression.
+        result['token_error_ratio']=float(tokenizer.tokens_errors([TokSequence(ids=expanded)])[0])
+        score=tokenizer.decode([TokSequence(ids=expanded)])
         score.dump_midi(path)
         reloaded=Score(path)
         notes=[n for t in reloaded.tracks for n in t.notes]
@@ -79,7 +83,8 @@ def decode_metrics(ids,tokenizer,path):
 
 def sample_midi(model,manifest,cache,path,seed,count,prompt=None,temperature=.9,top_k=50,top_p=.95):
     import numpy as np
-    t=REMI(params=Path(cache)/'tokenizer.json')
+    t=load_cache_tokenizer(cache,manifest)
+    check_model_tokenizer(model,t,manifest)
     if prompt is None:
         row=next(r for r in manifest['pieces'] if r['split']=='validation')
         prompt=np.load(Path(cache)/row['cache'])[:32].tolist()
@@ -89,7 +94,7 @@ def sample_midi(model,manifest,cache,path,seed,count,prompt=None,temperature=.9,
                    continuation_repetition={str(n):repetition(ids,n) for n in (2,4,8)})
     if metrics.get('musical_seconds'):
         try:
-            prompt_score=t([TokSequence(ids=[i for i in prompt if i not in (0,1,2,3)])])
+            prompt_score=t.decode([base_sequence(t,prompt)])
             prompt_duration=float(prompt_score.to('second').end())
             metrics['prompt_musical_seconds']=prompt_duration
             metrics['continuation_musical_seconds']=max(0.,metrics['musical_seconds']-prompt_duration)
@@ -118,7 +123,7 @@ if __name__=='__main__':
     Path(a.output).parent.mkdir(parents=True,exist_ok=True)
     prompt=None
     if a.prompt_midi:
-        prompt=[manifest['special_tokens']['BOS_None']]+REMI(params=Path(a.cache)/'tokenizer.json')(a.prompt_midi)[0].ids
+        prompt=[manifest['special_tokens']['BOS_None']]+load_cache_tokenizer(a.cache,manifest)(a.prompt_midi)[0].ids
     if a.samples<1: p.error('--samples must be positive')
     import numpy as np
     rows=[r for r in manifest['pieces'] if r['split']=='validation']

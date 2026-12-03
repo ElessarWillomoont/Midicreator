@@ -110,6 +110,9 @@ def train(cfg,resume=None):
     if not len(train_data) or not len(val_data):
         raise ValueError('Training and validation splits must be nonempty')
     manifest=train_data.manifest
+    if manifest.get('tokenizer_model')=='BPE':
+        from .tokenization import load_cache_tokenizer
+        load_cache_tokenizer(cfg['cache'],manifest)
     cfg=cfg.copy()
     cfg.update(vocab_size=manifest['vocab_size'], pad_id=manifest['special_tokens']['PAD_None'],
         bos_id=manifest['special_tokens']['BOS_None'],eos_id=manifest['special_tokens']['EOS_None'])
@@ -117,6 +120,7 @@ def train(cfg,resume=None):
     import hashlib
     fingerprint=hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()
     model=MusicModel(cfg).to(device)
+    model.primary.config.midi_tokenizer_fingerprint=manifest['tokenizer_fingerprint'] if 'tokenizer_fingerprint' in manifest else fingerprint
     opt=torch.optim.AdamW(model.parameters(),lr=cfg['lr'],weight_decay=cfg['weight_decay'],
         fused=bool(cfg.get('fused',False) and device.type=='cuda'))
     scheduler=scheduler_for(opt,cfg)
@@ -205,6 +209,9 @@ def train(cfg,resume=None):
             if not stop[0]: state['epoch']+=1; state['batch']=0
         save('last.pt')
         model.export(root/'export')
+        import shutil
+        if (Path(cfg['cache'])/'tokenizer.json').exists():
+            shutil.copy2(Path(cfg['cache'])/'tokenizer.json',root/'export/midi_tokenizer.json')
     finally:
         # Interrupts stop only at completed optimizer boundaries; exceptions retain previous checkpoint.
         for s,handler in old_handlers.items(): signal.signal(s,handler)

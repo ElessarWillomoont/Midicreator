@@ -145,3 +145,39 @@ steps each). Generate the diagnostic overfit evidence with
 After reproducing all smoke runs, matched CPU evaluations, and the step-10
 baseline resume, `python -m scripts.build_reports` regenerates the evidence
 summary and benchmark report from the saved measurements.
+
+## Optional REMI+BPE tokenizer experiments
+
+The 465-ID REMI baseline remains unchanged. Native MidiTok BPE tokenizers with
+1,024, 2,048 and 4,096 IDs are fitted only on the official MAESTRO training split;
+learned artifacts and the source audit are in `tokenizer/bpe/`. See
+[docs/TOKENIZER_BENCHMARK.md](docs/TOKENIZER_BENCHMARK.md) for compression,
+measured context coverage, throughput, lossless baseline reconstruction,
+vocabulary use and deployment estimates.
+
+To analyze the committed BPE models on a freshly prepared baseline dataset:
+
+```bash
+python -m training_v2.tokenizer_benchmark --reuse-trained
+python -m pytest -q tests/test_training_v2.py tests/test_bpe.py
+python -m scripts.tokenizer_compatibility
+python -m scripts.tokenizer_report
+```
+
+The benchmark refuses an existing output experiment directory. For another
+analysis on this machine, choose a fresh `--output` directory and `--report` file.
+To fit new native BPE models, omit `--reuse-trained` and choose a fresh
+`--artifacts` directory as well. Provenance checks bind reused artifacts to the
+same training corpus and base tokenizer. The original REMI cache is read only;
+BPE caches use separate manifests and `.npy` files.
+
+`configs/bpe-N-v1.yaml`, `configs/bpe-N-v2.yaml` and `configs/bpe-N-edge.yaml`
+select each optional cache for the baseline, MTP and Edge architectures. These
+full-model configurations have not been launched. Review the report and choose
+matched musical exposure before training; equal BPE-token budgets cover different
+amounts of music. Per-token perplexity is not directly comparable across vocabularies.
+
+BPE checkpoints and exports require the exact matching tokenizer. Primary exports
+now bundle `midi_tokenizer.json` and its fingerprint; the evaluation CLI rejects
+mismatched vocabulary sizes or merge-set fingerprints and expands BPE explicitly
+before MIDI decoding. Grammar-error metrics use base REMI events as their denominator.

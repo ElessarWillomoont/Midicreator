@@ -39,3 +39,39 @@ No trained Standard/Edge musical-quality comparison, listening study, Surface be
 A development-branch dry-run push failed with `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. No usable HTTPS credential helper was configured and GitHub CLI was not installed. No authentication material was copied or exposed. The implementation and evidence are preserved in local commits; publishing requires the repository owner's GitHub credentials. Main was not modified or force-pushed.
 
 A bounded CPU SIGTERM test stopped after three completed optimizer steps, returned exit code zero, and saved last.pt plus a primary export. The saved best-loss value is null in JSON because no validation had occurred before the signal. GPU checkpoint resume produced bit-identical final parameters. Final regression output records 13 passing tests.
+
+## Additional tokenizer-efficiency experiment — 2026-12-03
+
+The author requested preserving REMI while fitting native MidiTok BPE at 1024,
+2048 and 4096 IDs on the official training split only, plus full efficiency/fidelity
+analysis and a provisional Surface deployment recommendation. Codex implemented
+and executed this experiment without launching full model training. The original
+REMI cache is read only and its complete content inventory is checked before and
+after. New tokenizers are versioned separately; compressed caches live outside Git.
+
+BPE fitting uses sorted official training MIDI paths and static base vocabulary,
+not heldout sequences. Piece-level BPE permits merges across bars within a piece;
+BOS/EOS are added after compression and never enter learned merges. Preserving
+native saved artifacts and corpus/model SHA-256 provenance is necessary because
+model weights cannot be interpreted with a different merge vocabulary.
+
+Found a required inference change: constructing a default TokSequence from learned
+IDs does not reliably mark it as BPE. Numeric IDs below 465 are ambiguous. Added
+explicit expansion before MIDI decoding and before grammar checks, normalized
+grammar errors per base event, and bound model exports/evaluation to tokenizer
+fingerprints. Unit tests cover the low-ID case, round-trip, special tokens, causal
+and MTP labels, cache rollover and primary-only export. Full-corpus round-trip
+and bounded real-BPE integration results are recorded in the tokenizer report.
+
+The Surface recommendation is provisional and based on measured validation
+compression plus a transparent parameter/weight-stream estimate. Tokenizer CPU
+throughput is measured on ARM64 DGX Spark; Intel generation and quantization
+performance remain unmeasured. Raw token loss/perplexity and equal model-token
+budgets cannot be compared directly across vocabularies.
+
+Context-span cross-check caught differing MidiTok encoder and decoder tick
+resolutions (for example 8 vs 16 ticks/quarter). Initial unnormalized onset spans
+were too short. Corrected the encoder-to-decoder tick scaling before tempo-map
+integration, added a deterministic test, and recomputed only the affected context
+statistics. Compression, token frequencies, fit times, throughput and exact MIDI
+fidelity checks were unaffected. The final report uses corrected coverage.
