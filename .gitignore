@@ -27,3 +27,4 @@ data/
 .env.*
 *.log
 .pytest_cache/
+.venv-quant/

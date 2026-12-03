@@ -1,0 +1,7 @@
+max_seconds: 3600
+lr: 1.0e-05
+bits: 4
+group_size: 128
+symmetric: true
+requires_verified_export: true
+unsupported_fallback: INT4 PTQ; preserve high precision

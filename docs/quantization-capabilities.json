@@ -1,0 +1,48 @@
+{
+  "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+  "nncf": "3.5.0",
+  "qat_probes": {
+    "fake_quantize": {
+      "error": "ParameterNotSupportedError: Torch backend does not support FQ compression format for group-wise quantization."
+    },
+    "fake_quantize_with_lora": {
+      "export_result": {
+        "success": false,
+        "error": "RuntimeError: Exception from src/inference/src/cpp/core.cpp:117:\nException from src/inference/src/dev/plugin.cpp:54:\nException from src/core/src/pass/graph_rewrite.cpp:298:\n[TransposeToReshape] END: node: opset1::Transpose __module.transformer.h.0.attn.c_attn/aten::addmm/MatMul/transpose_b (opset1::Multiply __module.__nncf_hooks.post_hooks.transformer:h:0:attn:c_attn:weight__0.0/aten::mul/Multiply[0]:f16[1,128,384], opset1::Constant Constant_29806[0]:i32[2]) -> (f16[384,128]) CALLBACK HAS THROWN: Check 'backward_compatible_check || in_out_elements_equal' failed at src/core/shape_inference/include/reshape_shape_inference.hpp:360:\nWhile validating node 'opset1::Reshape Reshape_29863 (opset1::Multiply __module.__nncf_hooks.post_hooks.transformer:h:0:attn:c_attn:weight__0.0/aten::mul/Multiply[0]:f16[1,128,384], opset1::Constant Constant_29862[0]:i64[3]) -> (dynamic[...])' with friendly_name 'Reshape_29863':\nShape inference input shapes {[1,128,384],[3]}\nRequested output shape [128,1,1] is incompatible with input shape\n\n\n\n\n"
+      },
+      "compression_accepted": true,
+      "modules": [],
+      "note": "Compression acceptance alone is not validated QAT export"
+    }
+  },
+  "ptq": {
+    "4": {
+      "success": true,
+      "seconds": 1.1033773908857256,
+      "logit_mae": 0.02969677373766899,
+      "files": [
+        "runs/quantization-probe/int4/config.json",
+        "runs/quantization-probe/int4/openvino_model.xml",
+        "runs/quantization-probe/int4/openvino_model.bin",
+        "runs/quantization-probe/int4/openvino_config.json",
+        "runs/quantization-probe/int4/generation_config.json"
+      ],
+      "cache_step_success": true
+    },
+    "8": {
+      "success": true,
+      "seconds": 1.169892268953845,
+      "logit_mae": 0.002469476778060198,
+      "files": [
+        "runs/quantization-probe/int8/config.json",
+        "runs/quantization-probe/int8/openvino_model.xml",
+        "runs/quantization-probe/int8/openvino_model.bin",
+        "runs/quantization-probe/int8/openvino_config.json",
+        "runs/quantization-probe/int8/generation_config.json"
+      ],
+      "cache_step_success": true
+    }
+  },
+  "qat_supported": false,
+  "qat_decision": "No validated group-wise INT4 QAT export for native GPT-2 Conv1D; use supported PTQ fallback. No fake-quant model is labeled efficient INT4."
+}

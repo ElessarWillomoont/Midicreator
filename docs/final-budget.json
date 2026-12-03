@@ -1,0 +1,17 @@
+{
+  "pretraining_seconds": 46800,
+  "posttraining_seconds": 3600,
+  "total_seconds": 50400,
+  "pretraining_save_export_reserve_seconds": 180,
+  "posttraining_final_export_reserve_seconds": 600,
+  "checkpoint_seconds_estimate": 10.0,
+  "sample_seconds_estimate": 15.0,
+  "effective_step_seconds": 3.415944614901673,
+  "planned_optimizer_steps": 13647,
+  "warmup_steps": 409,
+  "estimated_input_tokens": 456201014,
+  "measured_step_seconds": 3.131849114317447,
+  "measured_tokens_per_second": 10673.779433959764,
+  "validation_seconds": 39.31910011684522,
+  "note": "Short measured throughput; validation measured, save/sample overhead conservative estimates; hard deadline is authoritative"
+}

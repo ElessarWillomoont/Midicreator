@@ -15,6 +15,7 @@ import yaml
 from torch.utils.data import DataLoader, Subset
 from .data import MusicDataset
 from .model import MusicModel
+from .control import early_stop, exclusive
 
 
 def load_config():
@@ -99,7 +100,7 @@ def scheduler_for(opt,cfg):
     return torch.optim.lr_scheduler.LambdaLR(opt,multiplier)
 
 
-def train(cfg,resume=None):
+def _train(cfg,resume=None):
     seed_all(cfg['seed'])
     device=torch.device(cfg.get('device','cuda' if torch.cuda.is_available() else 'cpu'))
     if device.type=='cpu':
@@ -140,12 +141,14 @@ def train(cfg,resume=None):
     stop=[False]
     old_handlers={s:signal.signal(s,lambda *_:stop.__setitem__(0,True)) for s in (signal.SIGINT,signal.SIGTERM)}
     started=time.monotonic(); prior_elapsed=state['elapsed']
+    deadline=cfg['wall_seconds']-cfg.get('final_save_reserve_seconds',0)
+    state['stop_reason']=None
     def save(name):
         state['elapsed']=prior_elapsed+time.monotonic()-started
         atomic_save(checkpoint(model,opt,scheduler,state,cfg,fingerprint),root/name)
     model.train()
     try:
-        while state['step']<cfg['max_steps'] and not stop[0] and prior_elapsed+time.monotonic()-started<cfg['wall_seconds']:
+        while state['step']<cfg['max_steps'] and not stop[0] and prior_elapsed+time.monotonic()-started<deadline:
             order=torch.randperm(len(train_data),generator=torch.Generator().manual_seed(cfg['seed']+state['epoch'])).tolist()
             offset=state['batch']*cfg['batch_size']
             loader=DataLoader(Subset(train_data,order[offset:]),batch_size=cfg['batch_size'],num_workers=cfg.get('workers',0),generator=loader_rng)
@@ -185,13 +188,17 @@ def train(cfg,resume=None):
                     tokens_per_second=nonpad/duration,step_seconds=duration,elapsed=prior_elapsed+time.monotonic()-started,
                     rss_bytes=psutil.Process().memory_info().rss,system_available_bytes=psutil.virtual_memory().available,
                     gpu_peak_bytes=torch.cuda.max_memory_allocated() if device.type=='cuda' else 0)
+                stopping_early=False
                 if state['step']%cfg['eval_interval']==0 or state['step']==cfg['max_steps']:
                     values=validate(model,val_loader,cfg,device)
                     if not all(math.isfinite(v) for v in values.values()):
                         raise FloatingPointError('Non-finite validation loss')
                     row.update(validation=values,perplexity=math.exp(min(values['t1'],80)))
+                    stopping_early=early_stop(state,values['t1'],cfg)
+                    row['bad_validations']=state.get('bad_validations',0)
                     if values['t1']<state['best']:
                         state['best']=values['t1']; save('best.pt')
+                if (state['step']%cfg.get('sample_interval',cfg['eval_interval'])==0 or state['step']==cfg['max_steps']) and prior_elapsed+time.monotonic()-started<deadline:
                     from .evaluate import sample_midi
                     rng=torch.get_rng_state(); cuda_rng=torch.cuda.get_rng_state_all() if device.type=='cuda' else []
                     try:
@@ -203,10 +210,18 @@ def train(cfg,resume=None):
                 with (root/'metrics.jsonl').open('a') as f: f.write(json.dumps(row)+'\n')
                 print(json.dumps(row),flush=True)
                 if state['step']%cfg['checkpoint_interval']==0:
-                    save(f'step-{state["step"]}.pt')
-                if stop[0] or prior_elapsed+time.monotonic()-started>=cfg['wall_seconds']:
+                    save('last.pt')
+                    snapshot=root/f'step-{state["step"]}.pt'
+                    if snapshot.exists(): snapshot.unlink()
+                    os.link(root/'last.pt',snapshot)
+                    if cfg.get('checkpoint_keep'):
+                        old=sorted(root.glob('step-*.pt'),key=lambda p:int(p.stem.split('-')[1]))[:-cfg['checkpoint_keep']]
+                        for path in old:path.unlink()
+                if stopping_early or stop[0] or prior_elapsed+time.monotonic()-started>=deadline:
+                    state['stop_reason']='early_stopping' if stopping_early else 'signal' if stop[0] else 'budget'
                     stop[0]=True; break
             if not stop[0]: state['epoch']+=1; state['batch']=0
+        state['stop_reason']=state.get('stop_reason') or ('steps' if state['step']>=cfg['max_steps'] else 'budget')
         save('last.pt')
         model.export(root/'export')
         import shutil
@@ -216,6 +231,11 @@ def train(cfg,resume=None):
         # Interrupts stop only at completed optimizer boundaries; exceptions retain previous checkpoint.
         for s,handler in old_handlers.items(): signal.signal(s,handler)
     return state
+
+
+def train(cfg,resume=None):
+    with exclusive(Path(cfg['output'])/'.training.lock'):
+        return _train(cfg,resume)
 
 
 if __name__=='__main__':

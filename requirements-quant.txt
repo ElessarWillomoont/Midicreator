@@ -1,0 +1,9 @@
+# Isolated environment inherits the pinned training packages through a .pth file.
+optimum-intel[openvino]==2.3.0
+optimum==2.3.1
+openvino==2026.5.0
+nncf==3.5.0
+torchao==0.14.1
+transformers==4.57.3
+torch==2.9.1
+matplotlib==3.11.2

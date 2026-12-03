@@ -1,0 +1,89 @@
+{
+  "config": {
+    "cache": "../midicreator-data/bpe/cache-4096",
+    "output": "runs/formal-placeholder",
+    "seed": 42,
+    "context": 2048,
+    "hidden": 1024,
+    "layers": 12,
+    "heads": 16,
+    "dropout": 0.1,
+    "attention": "sdpa",
+    "mtp_weights": [
+      0.3,
+      0.1
+    ],
+    "batch_size": 4,
+    "accumulation": 4,
+    "lr": 0.0002,
+    "min_lr": 2e-05,
+    "weight_decay": 0.1,
+    "warmup_fraction": 0.03,
+    "clip": 1.0,
+    "precision": "bf16",
+    "max_steps": 1,
+    "wall_seconds": 46800,
+    "checkpoint_interval": 200,
+    "eval_interval": 200,
+    "workers": 0,
+    "fused": false,
+    "sample_tokens": 256,
+    "sample_interval": 400,
+    "early_stopping_tokens": 50000000,
+    "early_stopping_patience": 5,
+    "early_stopping_relative_improvement": 0.005,
+    "final_save_reserve_seconds": 120,
+    "checkpoint_keep": 3,
+    "vocab_size": 4096
+  },
+  "parameters_primary": 157448192,
+  "parameters_total": 165836800,
+  "measured_steps": [
+    {
+      "step": 2,
+      "seconds": 3.1846141719724983,
+      "tokens": 28363,
+      "losses": {
+        "t1": 7.878828048706055,
+        "t2": 8.199451446533203,
+        "t3": 8.30836296081543
+      },
+      "grad_norm": 1.0777719020843506
+    },
+    {
+      "step": 3,
+      "seconds": 2.854500764980912,
+      "tokens": 29768,
+      "losses": {
+        "t1": 7.935959339141846,
+        "t2": 8.172660827636719,
+        "t3": 8.241560935974121
+      },
+      "grad_norm": 0.9229074120521545
+    },
+    {
+      "step": 4,
+      "seconds": 3.0224275479558855,
+      "tokens": 28890,
+      "losses": {
+        "t1": 7.700917720794678,
+        "t2": 7.988605499267578,
+        "t3": 8.1142578125
+      },
+      "grad_norm": 0.8282532691955566
+    }
+  ],
+  "step_seconds": 3.020514161636432,
+  "tokens_per_step": 29007.0,
+  "tokens_per_second": 9603.33189905814,
+  "validation_seconds": 39.54321396606974,
+  "validation_losses": {
+    "t1": 7.683288217200459,
+    "t2": 7.899486230750973,
+    "t3": 7.997541052121318
+  },
+  "peak_gpu_bytes": 13115486208,
+  "cuda": "13.0",
+  "torch": "2.9.1+cu130",
+  "gpu": "NVIDIA GB10"
+}

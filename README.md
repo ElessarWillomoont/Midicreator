@@ -181,3 +181,29 @@ BPE checkpoints and exports require the exact matching tokenizer. Primary export
 now bundle `midi_tokenizer.json` and its fingerprint; the evaluation CLI rejects
 mismatched vocabulary sizes or merge-set fingerprints and expands BPE explicitly
 before MIDI decoding. Grammar-error metrics use base REMI events as their denominator.
+
+## Final 157M + MTP autonomous run
+
+The selected final architecture and the **14-hour maximum** operator workflow
+are documented in [docs/FINAL_TRAINING_GUIDE.md](docs/FINAL_TRAINING_GUIDE.md).
+The mandatory final-architecture two-piece test passed; listen to the
+[originals, prompts and generated MIDI](docs/TWO_PIECE_SMOKE.md) before launching.
+
+The prepared launcher uses 13 hours maximum BF16+MTP pretraining and a one-hour
+posttraining envelope, configurable with `--pretrain-seconds` and `--qat-seconds`.
+Early stopping can transition to quantization much sooner. **Native INT4 QAT export
+failed the compatibility probe, so the authorized fallback is real OpenVINO INT4
+PTQ, with high precision preserved and an optional INT8 reference.** No full
+pretraining or full QAT stage was launched during preparation.
+
+```bash
+# Readiness checks only:
+./scripts/train_full.sh --check
+# Operator launch after reviewing the smoke results:
+tmux new-session -d -s midi-final './scripts/train_full.sh --pretrain-seconds 46800 --qat-seconds 3600'
+```
+
+Use `scripts/training_status.sh RUN`, `scripts/training_status.sh RUN --stop`,
+and `scripts/resume_training.sh RUN` to monitor, stop gracefully and restore the
+same experiment. Full tmux commands, immutable resume budgets, output paths,
+backend limitations and portable Surface benchmarking are in the guide.

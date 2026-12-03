@@ -75,3 +75,53 @@ were too short. Corrected the encoder-to-decoder tick scaling before tempo-map
 integration, added a deterministic test, and recomputed only the affected context
 statistics. Compression, token frequencies, fit times, throughput and exact MIDI
 fidelity checks were unaffected. The final report uses corrected coverage.
+
+## Final training preparation and mandatory two-piece diagnostic — 2026-12-03
+
+The author selected a single 12-layer/1024-hidden/16-head/context-2048 GPT-2 with
+BPE 4096 and the existing weighted t+1/t+2/t+3 MTP objective. The updated maximum
+window is 13 hours BF16 pretraining plus one hour posttraining/QAT, replacing the
+earlier eight-hour duration. Codex prepared the standalone pipeline but did not
+launch formal training or full QAT.
+
+Actual counts are 157,448,192 primary and 165,836,800 including auxiliary heads.
+An initial batch-4/accumulation-4 measurement revealed padding reduced valid-token
+batch size. One adjustment to batch 2 / accumulation 9 measured 33,429 valid
+input tokens/step, 10,674 tokens/s, 3.132 seconds/step and 39.32 seconds/full
+validation. No architecture sweep was conducted. The overhead-aware 14-hour plan
+allows 13,647 steps and 409 warmup steps, with reserved save/export time and
+explicit wall deadlines; convergence can stop it earlier.
+
+The two complete official training performances are Bach BWV 885 (317 BPE tokens)
+and Grieg Op.38/7 Waltz (848). The full final architecture intentionally memorized
+them in 100 steps / 20.85 seconds. Diagnostic dropout and decay were zero, seed
+12345; shared right padding was trimmed to 848 input positions without reducing
+the architectural 2048-position capacity. Formal initialization remains separate
+(seed 42, normal regularization). Both greedy and sampled 128-token continuations
+match the corresponding references exactly. All primary/auxiliary losses and
+per-piece accuracy, rhythm/pitch diversity, repetition, gradients and MIDI files
+are recorded. This demonstrates memorization, not generalization. Continuation
+MIDI clips use event-onset boundaries with the correct encoder/decoder tick scale.
+Standard Matplotlib figures are generated from saved raw curves. No synthesizer
+or SoundFont was available, so no audio infrastructure was added.
+
+Installed Intel conversion dependencies in a separate venv inheriting the pinned
+training packages; the training environment was not upgraded. Native group-wise
+FQ is rejected by NNCF. FQ-LoRA compressed/backpropagated on a small architecture-
+equivalent backend probe after correcting rank and adding a pure-Python TorchAO
+wheel, but the stripped GPT-2 attention Conv1D graph fails OpenVINO Transpose/
+Reshape compilation. The pipeline therefore uses the author's explicit supported
+PTQ fallback rather than pretending fake quantization is efficient INT4 inference.
+No experimental dependency compilation or one-hour QAT was attempted. The full
+157M diagnostic model successfully exports to actual INT4 and INT8 OpenVINO IR,
+with cached inference and matched validation probes. These ARM64 CPU results are
+not Surface measurements and not final-model quality estimates.
+
+Added early-stop state persistence, independent MIDI intervals, latest/best/
+retained checkpoints, atomic state, per-run locks passed to subprocesses, PID
+ownership checks, phase-aware resume and an absolute elapsed window including
+resume downtime. Formal launch dependencies and paths are persistent, not Codex
+session files. SHA-256 checks cover the frozen manifest, tokenizer and each token
+cache. Critical policy/phase-resume tests use mocks or small fixtures; no formal
+model training is hidden inside infrastructure verification. See the final guide,
+smoke report, backend-capability JSON and test output for evidence and limitations.
