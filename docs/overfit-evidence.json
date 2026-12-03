@@ -1,0 +1,18 @@
+{
+  "device": "cuda",
+  "seed": 42,
+  "precision": "bf16 autocast",
+  "steps": 100,
+  "initial": {
+    "t1": 2.7259318828582764,
+    "t2": 2.6928927898406982,
+    "t3": 2.7301197052001953
+  },
+  "final": {
+    "t1": 0.0003596445021685213,
+    "t2": 0.0002383095707045868,
+    "t3": 0.0002143149176845327
+  },
+  "seconds": 1.2879917591344565,
+  "description": "Synthetic deterministic sequence overfit with MTP, no music-quality inference"
+}

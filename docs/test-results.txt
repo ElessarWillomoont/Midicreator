@@ -1,0 +1,12 @@
+.............                                                            [100%]
+=============================== warnings summary ===============================
+tests/test_training_v2.py::test_bf16_gpu
+  /home/kalin_stas/Thesis_2026_12_02/ProjectA1/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:283: UserWarning:
+      Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+      Minimum and Maximum cuda capability supported by this version of PyTorch is
+      (8.0) - (12.0)
+
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 6.60s

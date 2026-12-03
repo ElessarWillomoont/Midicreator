@@ -1,0 +1,9 @@
+{
+  "original_commit": "00b15701799ef54c7db4a3cb9d9f85f6e185a999",
+  "readme_url": "https://drive.google.com/file/d/1v3GVClKDoLs4aSeJGOvs4v2jrSA1l2lS/view?usp=sharing",
+  "download_date": "2026-12-03",
+  "local_path_relative_to_repository": "../midicreator-data/historical/original-checkpoint.download",
+  "sha256": "9fd295d7fa02dd7424d41acdf74707e74a6a508884158c8f366cd27e48705461",
+  "format": "PyTorch ZIP container with ckpt_158000/data.pkl and tensor storages",
+  "validation": "Downloaded and ZIP directory inspected; not unpickled, not evaluated. No historical quality claims."
+}

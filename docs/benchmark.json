@@ -1,0 +1,418 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-03T15:37:30.057807+00:00",
+    "python": "3.12.3",
+    "machine": "aarch64",
+    "torch": "2.9.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GB10",
+    "capability": [
+      12,
+      1
+    ],
+    "bf16": true,
+    "packages": {
+      "transformers": "4.57.3",
+      "miditok": "3.0.6.post1",
+      "symusic": "0.6.0"
+    },
+    "optional_libraries": {
+      "transformer_engine": false,
+      "torchao": false,
+      "bitsandbytes": false,
+      "openvino": false,
+      "onnxruntime": false
+    },
+    "system_memory": {
+      "total": 130594021376,
+      "available": 54273830912,
+      "percent": 58.4,
+      "used": 76320190464,
+      "free": 10699530240,
+      "active": 21429960704,
+      "inactive": 41661276160,
+      "buffers": 1416069120,
+      "cached": 44038991872,
+      "shared": 671682560,
+      "slab": 2573668352
+    },
+    "gpu_free_total": [
+      10445733888,
+      130594021376
+    ]
+  },
+  "results": [
+    {
+      "architecture": "v1",
+      "context": 256,
+      "mtp": false,
+      "fused": false,
+      "parameters": 43082496,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 31234.639370759207,
+      "step_seconds": 0.06556822941638529,
+      "nonpadding_tokens": 20480,
+      "peak_gpu_bytes": 1546810368,
+      "peak_gpu_reserved_bytes": 1625292800,
+      "rss_bytes": 1664253952,
+      "available_system_bytes": 51480678400,
+      "initial_loss": {
+        "t1": 6.335519313812256
+      },
+      "final_loss": {
+        "t1": 4.821859836578369
+      },
+      "estimated_tokens_by_hours": {
+        "4": 449778806,
+        "8": 899557613,
+        "12": 1349336420
+      }
+    },
+    {
+      "architecture": "v1",
+      "context": 256,
+      "mtp": true,
+      "fused": false,
+      "parameters": 43796736,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 31169.549137480793,
+      "step_seconds": 0.06570515315979719,
+      "nonpadding_tokens": 20480,
+      "peak_gpu_bytes": 1561658368,
+      "peak_gpu_reserved_bytes": 1631584256,
+      "rss_bytes": 1665884160,
+      "available_system_bytes": 51302473728,
+      "initial_loss": {
+        "t1": 6.335519313812256,
+        "t2": 6.2718119621276855,
+        "t3": 6.2996625900268555
+      },
+      "final_loss": {
+        "t1": 4.828032970428467,
+        "t2": 4.877610683441162,
+        "t3": 4.902575492858887
+      },
+      "estimated_tokens_by_hours": {
+        "4": 448841507,
+        "8": 897683015,
+        "12": 1346524522
+      }
+    },
+    {
+      "architecture": "v1",
+      "context": 512,
+      "mtp": false,
+      "fused": false,
+      "parameters": 43279104,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 34740.67938110363,
+      "step_seconds": 0.11692056898027658,
+      "nonpadding_tokens": 40619,
+      "peak_gpu_bytes": 2459502592,
+      "peak_gpu_reserved_bytes": 2543845376,
+      "rss_bytes": 1682669568,
+      "available_system_bytes": 50288140288,
+      "initial_loss": {
+        "t1": 6.299489498138428
+      },
+      "final_loss": {
+        "t1": 4.769068717956543
+      },
+      "estimated_tokens_by_hours": {
+        "4": 500265783,
+        "8": 1000531566,
+        "12": 1500797349
+      }
+    },
+    {
+      "architecture": "v1",
+      "context": 512,
+      "mtp": true,
+      "fused": false,
+      "parameters": 43993344,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 34096.55534825569,
+      "step_seconds": 0.119129336043261,
+      "nonpadding_tokens": 40619,
+      "peak_gpu_bytes": 2478386176,
+      "peak_gpu_reserved_bytes": 2562719744,
+      "rss_bytes": 1682665472,
+      "available_system_bytes": 50241114112,
+      "initial_loss": {
+        "t1": 6.299489498138428,
+        "t2": 6.340916156768799,
+        "t3": 6.272608757019043
+      },
+      "final_loss": {
+        "t1": 4.780665397644043,
+        "t2": 4.8265910148620605,
+        "t3": 4.9122514724731445
+      },
+      "estimated_tokens_by_hours": {
+        "4": 490990397,
+        "8": 981980794,
+        "12": 1472971191
+      }
+    },
+    {
+      "architecture": "v1",
+      "context": 1024,
+      "mtp": false,
+      "fused": false,
+      "parameters": 43672320,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 34412.14804363422,
+      "step_seconds": 0.232231942913495,
+      "nonpadding_tokens": 79916,
+      "peak_gpu_bytes": 4334983168,
+      "peak_gpu_reserved_bytes": 4452253696,
+      "rss_bytes": 1682173952,
+      "available_system_bytes": 48269053952,
+      "initial_loss": {
+        "t1": 6.388448715209961
+      },
+      "final_loss": {
+        "t1": 4.683357238769531
+      },
+      "estimated_tokens_by_hours": {
+        "4": 495534931,
+        "8": 991069863,
+        "12": 1486604795
+      }
+    },
+    {
+      "architecture": "v1",
+      "context": 1024,
+      "mtp": true,
+      "fused": false,
+      "parameters": 44386560,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 33903.0571459651,
+      "step_seconds": 0.23571915552020073,
+      "nonpadding_tokens": 79916,
+      "peak_gpu_bytes": 4351613952,
+      "peak_gpu_reserved_bytes": 4471128064,
+      "rss_bytes": 1682239488,
+      "available_system_bytes": 48205012992,
+      "initial_loss": {
+        "t1": 6.388448715209961,
+        "t2": 6.3496856689453125,
+        "t3": 6.375887393951416
+      },
+      "final_loss": {
+        "t1": 4.682308673858643,
+        "t2": 4.704163551330566,
+        "t3": 4.775526523590088
+      },
+      "estimated_tokens_by_hours": {
+        "4": 488204022,
+        "8": 976408045,
+        "12": 1464612068
+      }
+    },
+    {
+      "architecture": "v3-edge",
+      "context": 256,
+      "mtp": false,
+      "fused": false,
+      "parameters": 19284480,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 57753.9311658489,
+      "step_seconds": 0.035460789571516216,
+      "nonpadding_tokens": 20480,
+      "peak_gpu_bytes": 902403072,
+      "peak_gpu_reserved_bytes": 954204160,
+      "rss_bytes": 1683546112,
+      "available_system_bytes": 51804573696,
+      "initial_loss": {
+        "t1": 6.209048748016357
+      },
+      "final_loss": {
+        "t1": 4.8347578048706055
+      },
+      "estimated_tokens_by_hours": {
+        "4": 831656608,
+        "8": 1663313217,
+        "12": 2494969826
+      }
+    },
+    {
+      "architecture": "v3-edge",
+      "context": 256,
+      "mtp": true,
+      "fused": false,
+      "parameters": 19760640,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 56295.66375630976,
+      "step_seconds": 0.036379356123507026,
+      "nonpadding_tokens": 20480,
+      "peak_gpu_bytes": 914024448,
+      "peak_gpu_reserved_bytes": 966787072,
+      "rss_bytes": 1683406848,
+      "available_system_bytes": 51748200448,
+      "initial_loss": {
+        "t1": 6.209048748016357,
+        "t2": 6.232040882110596,
+        "t3": 6.130489826202393
+      },
+      "final_loss": {
+        "t1": 4.838893890380859,
+        "t2": 4.925246715545654,
+        "t3": 4.9737372398376465
+      },
+      "estimated_tokens_by_hours": {
+        "4": 810657558,
+        "8": 1621315116,
+        "12": 2431972674
+      }
+    },
+    {
+      "architecture": "v3-edge",
+      "context": 512,
+      "mtp": false,
+      "fused": false,
+      "parameters": 19415552,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 57971.871808818825,
+      "step_seconds": 0.07006673880387097,
+      "nonpadding_tokens": 40619,
+      "peak_gpu_bytes": 1526553600,
+      "peak_gpu_reserved_bytes": 1579155456,
+      "rss_bytes": 1682690048,
+      "available_system_bytes": 51156381696,
+      "initial_loss": {
+        "t1": 6.205808162689209
+      },
+      "final_loss": {
+        "t1": 4.815615177154541
+      },
+      "estimated_tokens_by_hours": {
+        "4": 834794954,
+        "8": 1669589908,
+        "12": 2504384862
+      }
+    },
+    {
+      "architecture": "v3-edge",
+      "context": 512,
+      "mtp": true,
+      "fused": false,
+      "parameters": 19891712,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 57085.006654978155,
+      "step_seconds": 0.07115528644062578,
+      "nonpadding_tokens": 40619,
+      "peak_gpu_bytes": 1532076032,
+      "peak_gpu_reserved_bytes": 1572864000,
+      "rss_bytes": 1682694144,
+      "available_system_bytes": 51228250112,
+      "initial_loss": {
+        "t1": 6.205808162689209,
+        "t2": 6.258272171020508,
+        "t3": 6.140878200531006
+      },
+      "final_loss": {
+        "t1": 4.802611827850342,
+        "t2": 4.915456295013428,
+        "t3": 5.0268025398254395
+      },
+      "estimated_tokens_by_hours": {
+        "4": 822024095,
+        "8": 1644048191,
+        "12": 2466072287
+      }
+    },
+    {
+      "architecture": "v3-edge",
+      "context": 1024,
+      "mtp": false,
+      "fused": false,
+      "parameters": 19677696,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 55868.34139292384,
+      "step_seconds": 0.14304344465490432,
+      "nonpadding_tokens": 79916,
+      "peak_gpu_bytes": 2806574080,
+      "peak_gpu_reserved_bytes": 2891972608,
+      "rss_bytes": 1682198528,
+      "available_system_bytes": 49929523200,
+      "initial_loss": {
+        "t1": 6.31434440612793
+      },
+      "final_loss": {
+        "t1": 4.745870590209961
+      },
+      "estimated_tokens_by_hours": {
+        "4": 804504116,
+        "8": 1609008232,
+        "12": 2413512348
+      }
+    },
+    {
+      "architecture": "v3-edge",
+      "context": 1024,
+      "mtp": true,
+      "fused": false,
+      "parameters": 20153856,
+      "batch_size": 8,
+      "effective_batch_size": 8,
+      "accumulation": 1,
+      "measured_steps": 10,
+      "tokens_per_second": 55062.72120678334,
+      "step_seconds": 0.14513630683068185,
+      "nonpadding_tokens": 79916,
+      "peak_gpu_bytes": 2814963712,
+      "peak_gpu_reserved_bytes": 2885681152,
+      "rss_bytes": 1682329600,
+      "available_system_bytes": 50024255488,
+      "initial_loss": {
+        "t1": 6.31434440612793,
+        "t2": 6.217878341674805,
+        "t3": 6.211706638336182
+      },
+      "final_loss": {
+        "t1": 4.715836524963379,
+        "t2": 4.8293986320495605,
+        "t3": 5.045780658721924
+      },
+      "estimated_tokens_by_hours": {
+        "4": 792903185,
+        "8": 1585806370,
+        "12": 2378709556
+      }
+    }
+  ]
+}

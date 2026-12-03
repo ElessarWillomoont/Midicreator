@@ -1,0 +1,2 @@
+name, driver_version, power.draw [W], utilization.gpu [%]
+NVIDIA GB10, 580.178.04, 47.88 W, 96 %

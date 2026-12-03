@@ -12,3 +12,18 @@ __pycache__/
 generated_music.mid
 input_music.mid
 output_music.mid
+# Research artifacts and local credentials
+runs/
+checkpoints/
+cache/
+data/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.npy
+*.npz
+.env
+.env.*
+*.log
+.pytest_cache/

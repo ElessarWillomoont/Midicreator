@@ -1,0 +1,170 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-03T15:37:54.953709+00:00",
+    "python": "3.12.3",
+    "machine": "aarch64",
+    "torch": "2.9.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GB10",
+    "capability": [
+      12,
+      1
+    ],
+    "bf16": true,
+    "packages": {
+      "transformers": "4.57.3",
+      "miditok": "3.0.6.post1",
+      "symusic": "0.6.0"
+    },
+    "optional_libraries": {
+      "transformer_engine": false,
+      "torchao": false,
+      "bitsandbytes": false,
+      "openvino": false,
+      "onnxruntime": false
+    },
+    "system_memory": {
+      "total": 130594021376,
+      "available": 54132023296,
+      "percent": 58.5,
+      "used": 76461998080,
+      "free": 10557685760,
+      "active": 21417189376,
+      "inactive": 41661313024,
+      "buffers": 1416085504,
+      "cached": 44039008256,
+      "shared": 671682560,
+      "slab": 2574659584
+    },
+    "gpu_free_total": [
+      10318766080,
+      130594021376
+    ]
+  },
+  "results": [
+    {
+      "architecture": "v1",
+      "context": 512,
+      "mtp": false,
+      "fused": false,
+      "parameters": 43279104,
+      "batch_size": 32,
+      "effective_batch_size": 128,
+      "accumulation": 4,
+      "measured_steps": 5,
+      "tokens_per_second": 38005.426592331656,
+      "step_seconds": 1.710929354839027,
+      "nonpadding_tokens": 325123,
+      "peak_gpu_bytes": 8078763008,
+      "peak_gpu_reserved_bytes": 8363442176,
+      "rss_bytes": 1719869440,
+      "available_system_bytes": 44711444480,
+      "initial_loss": {
+        "t1": 6.287748336791992
+      },
+      "final_loss": {
+        "t1": 4.957632064819336
+      },
+      "estimated_tokens_by_hours": {
+        "4": 547278142,
+        "8": 1094556285,
+        "12": 1641834428
+      }
+    },
+    {
+      "architecture": "v1",
+      "context": 512,
+      "mtp": true,
+      "fused": false,
+      "parameters": 43993344,
+      "batch_size": 32,
+      "effective_batch_size": 128,
+      "accumulation": 4,
+      "measured_steps": 5,
+      "tokens_per_second": 37566.623184738804,
+      "step_seconds": 1.7309141596313566,
+      "nonpadding_tokens": 325123,
+      "peak_gpu_bytes": 8092100608,
+      "peak_gpu_reserved_bytes": 8420065280,
+      "rss_bytes": 1720954880,
+      "available_system_bytes": 44641275904,
+      "initial_loss": {
+        "t1": 6.287748336791992,
+        "t2": 6.34787654876709,
+        "t3": 6.274566173553467
+      },
+      "final_loss": {
+        "t1": 4.941153526306152,
+        "t2": 5.0765461921691895,
+        "t3": 5.392559051513672
+      },
+      "estimated_tokens_by_hours": {
+        "4": 540959373,
+        "8": 1081918747,
+        "12": 1622878121
+      }
+    },
+    {
+      "architecture": "v3-edge",
+      "context": 512,
+      "mtp": false,
+      "fused": false,
+      "parameters": 19415552,
+      "batch_size": 32,
+      "effective_batch_size": 128,
+      "accumulation": 4,
+      "measured_steps": 5,
+      "tokens_per_second": 60990.482820640966,
+      "step_seconds": 1.0661433881614357,
+      "nonpadding_tokens": 325123,
+      "peak_gpu_bytes": 5262527488,
+      "peak_gpu_reserved_bytes": 5416943616,
+      "rss_bytes": 1721090048,
+      "available_system_bytes": 47649153024,
+      "initial_loss": {
+        "t1": 6.214790344238281
+      },
+      "final_loss": {
+        "t1": 5.009700298309326
+      },
+      "estimated_tokens_by_hours": {
+        "4": 878262952,
+        "8": 1756525905,
+        "12": 2634788857
+      }
+    },
+    {
+      "architecture": "v3-edge",
+      "context": 512,
+      "mtp": true,
+      "fused": false,
+      "parameters": 19891712,
+      "batch_size": 32,
+      "effective_batch_size": 128,
+      "accumulation": 4,
+      "measured_steps": 5,
+      "tokens_per_second": 59549.398382286556,
+      "step_seconds": 1.0919438611716032,
+      "nonpadding_tokens": 325123,
+      "peak_gpu_bytes": 5269065728,
+      "peak_gpu_reserved_bytes": 5387583488,
+      "rss_bytes": 1720967168,
+      "available_system_bytes": 47655825408,
+      "initial_loss": {
+        "t1": 6.214790344238281,
+        "t2": 6.252879619598389,
+        "t3": 6.15726375579834
+      },
+      "final_loss": {
+        "t1": 5.024561405181885,
+        "t2": 5.182883262634277,
+        "t3": 5.423338890075684
+      },
+      "estimated_tokens_by_hours": {
+        "4": 857511336,
+        "8": 1715022673,
+        "12": 2572534010
+      }
+    }
+  ]
+}

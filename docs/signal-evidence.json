@@ -1,0 +1,15 @@
+{
+  "signal": "SIGTERM",
+  "device": "cpu",
+  "returncode": 0,
+  "state": {
+    "step": 3,
+    "epoch": 0,
+    "batch": 3,
+    "tokens": 384,
+    "elapsed": 0.0802733120508492,
+    "best": null
+  },
+  "checkpoint_exists": true,
+  "primary_export_exists": true
+}
